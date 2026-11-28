@@ -63,7 +63,7 @@ const SITE = {
      비워두면("") 지금처럼 이 파일 내용만 써요.
   */
   sheet: {
-    url: "",
+    url: "https://script.google.com/macros/s/AKfycbziC2mmnIMsVdeiT0x1GaogdAEotquyNh2-v85oxvclprCZrziyrh6fGTRgTrkOuZUHgQ/exec",
   },
 
   /* ---------- 가게 기본 정보 ----------
