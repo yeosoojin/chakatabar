@@ -1,0 +1,7 @@
+{
+  "buildCommand": "node build.js && node validate.js",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true }
+  ]
+}

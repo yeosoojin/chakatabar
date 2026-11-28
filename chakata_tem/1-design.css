@@ -1,0 +1,210 @@
+/* =========================================================
+   ① 디자인 설정 파일
+   색, 글꼴, 글자 크기, 모서리 둥글기를 여기서만 바꾸세요.
+   규칙: 콜론(:) 오른쪽 값만 바꾸고, 끝의 세미콜론(;)은 지우지 마세요.
+   ========================================================= */
+
+/* ---------- 글꼴 불러오기 ----------
+   아래 :root 의 --font-title / --font-heading / --font-body 에 쓴 글꼴만 불러와요.
+   · Wanted Sans (본문): 원티드랩 공식 웹폰트(jsDelivr)에서 필요한 글자만 나눠 받아요. (SIL OFL 무료 글꼴)
+   · G마켓 산스 (제목): fonts 폴더의 파일을 써요. (원본 그대로, SIL OFL 무료 글꼴)
+   글꼴을 바꾸면 여기 불러오는 줄도 함께 바꿔 주세요. 안 쓰는 글꼴을 불러오면 휴대폰에서 느려져요.
+   (공개용 페이지에서는 build.js 가 아래 @import 를 HTML 머리말로 옮겨서 더 빨리 받게 해요)
+*/
+@import url("https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/static/split/WantedSans.min.css");
+
+@font-face {
+  font-family: 'GmarketSansMedium';
+  src: url('fonts/GmarketSansMedium.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GmarketSansBold';
+  src: url('fonts/GmarketSansBold.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---------- 브랜드 색 4가지 (로고 색) ----------
+     여기만 바꾸면 아래 색들이 함께 바뀌어요.
+  */
+  --navy: #172446;     /* 네이비: 기본 배경, 로고 배경 */
+  --red: #a0271c;      /* 레드: 버튼, 로고의 빨간 막대 */
+  --white: #fffffd;    /* 화이트: 어두운 곳의 글자 */
+  --black: #000000;    /* 블랙: 맨 아래 배경, 휴대폰 하단 버튼 */
+
+  /* ---------- 밝은 섹션 ----------
+     섹션은 흰색 → 연회색 → 흰색 … 순서로 번갈아 나와요.
+     카드(상자)는 배경보다 한 톤 진한 색이에요.
+  */
+  --light-bg: #FFFFFF;          /* 흰 섹션 배경 */
+  --light-bg-alt: #F5F6F9;      /* 연회색 섹션 배경 */
+  --light-card: #F1F3F7;        /* 흰 섹션 위 카드 */
+  --light-card-alt: #E9ECF2;    /* 연회색 섹션 위 카드 */
+  --light-title: var(--navy);   /* 제목 색 */
+  --light-text: #2B3245;        /* 본문 글자 */
+  --light-text-soft: #5F6779;   /* 설명 글자 (조금 연하게) */
+  --light-line: #E2E5EB;        /* 구분선 */
+
+  /* ---------- 어두운 섹션 (네이비) ----------
+     첫 화면, 하위 페이지 제목, 시그니처, 맨 아래 안내 띠에 쓰여요.
+  */
+  --dark-bg: var(--navy);
+  --dark-text: var(--white);
+  --dark-text-soft: #AEB5C7;    /* 연한 글자 */
+  --dark-card: #202E55;         /* 카드 (배경보다 살짝 밝은 네이비) */
+  --dark-line: #2E3C63;         /* 구분선 */
+
+  /* ---------- 강조 ---------- */
+  --accent: var(--red);         /* 버튼, 배지 */
+  --accent-on: var(--white);    /* 빨간 버튼 위 글자 */
+  --cta-bg: var(--navy);        /* 페이지 맨 아래 안내 띠 배경 */
+  --footer-bg: var(--black);    /* 맨 아래 회사 정보 배경 */
+
+  /* ---------- 첫 화면 사진 ---------- */
+  --hero-text: var(--white);
+  --hero-dim: 0.7;             /* 사진을 네이비로 덮는 정도 (0 = 원본, 1 = 완전히 네이비). 밝은 사진일수록 높여요 */
+
+  /* ---------- 글꼴 ----------
+     --font-title: 첫 화면 큰 제목 (로고 느낌)
+     --font-heading: 섹션 제목, 페이지 제목
+     --font-body: 본문
+     지금 불러오는 글꼴: 'GmarketSansBold', 'GmarketSansMedium', 'Wanted Sans'
+     다른 글꼴로 바꾸려면 이 파일 맨 위 '글꼴 불러오기'도 함께 바꿔야 방문자 화면에 보여요.
+  */
+  --font-title: 'GmarketSansBold', 'Wanted Sans', sans-serif;
+  --font-heading: 'GmarketSansMedium', sans-serif;
+  --font-body: 'Wanted Sans', sans-serif;
+  --title-slant: -3deg;         /* 첫 화면 제목 기울기 (로고처럼 살짝 기울임, 0deg = 똑바로) */
+
+  /* ---------- 글자 크기 (px 숫자만 바꾸세요) ---------- */
+  --size-hero-title: 60px;      /* 첫 화면 큰 제목 */
+  --size-section-title: 40px;   /* 섹션 제목 */
+  --size-body: 17px;            /* 본문 글자 */
+
+  /* ---------- 모양 ---------- */
+  --radius: 8px;               /* 카드, 사진 모서리 (0px = 직각) */
+  --radius-small: 14px;         /* 작은 상자 모서리 */
+  --button-radius: 3px;        /* 버튼 모서리 (999px = 알약 모양) */
+  --logo-height: 30px;          /* 상단 로고 높이 */
+  --max-width: 1200px;          /* 내용이 펼쳐지는 최대 너비 */
+}
+
+/* ---------- 홈 '차카타만의 특별한 한 잔' ----------
+   제목은 왼쪽, 메뉴는 오른쪽에 놓여요. (2-content.js signature.split)
+   메뉴가 하나일 때는 사진(260px)과 설명을 가로로 나란히 보여 주고,
+   메뉴가 늘어나면 자동으로 카드 여러 장으로 바뀌어요. 휴대폰에서는 위아래로 놓여요.
+*/
+#signature .split { align-items: center; }
+#signature .item-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+#signature .item:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 260px 1fr; grid-template-rows: 1fr auto auto auto 1fr; column-gap: 48px; }
+#signature .item:only-child > .media { grid-column: 1; grid-row: 1 / -1; margin-bottom: 0; }
+#signature .item:only-child > .item-row,
+#signature .item:only-child > .item-text,
+#signature .item:only-child > .meta { grid-column: 2; }
+#signature .item:only-child > .item-row { grid-row: 2; flex-direction: column; align-items: flex-start; gap: 8px; }
+#signature .item:only-child > .item-text { grid-row: 3; font-size: 18px; margin-top: 12px; }
+#signature .item:only-child > .meta { grid-row: 4; margin-top: 16px; }
+#signature .item:only-child .item-title { font-size: 30px; }
+@media (max-width: 760px) {
+  #signature .item:only-child { display: block; }
+  #signature .item:only-child > .media { margin-bottom: 20px; }
+  #signature .item:only-child .item-title { font-size: 24px; }
+}
+
+/* ---------- 홈 '이런 순간, 추천해요' 카드 ----------
+   카드 4개가 PC에서 2개씩 두 줄로 보여요. (휴대폰에서는 한 줄에 1개)
+   아이콘은 쓰지 않아요. (2-content.js audience 의 icon 이 비어 있어요)
+*/
+#audience .icon-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+/* ---------- 홈 '차카타를 고르는 이유' 카드 제목 ----------
+   제목 안의 \n 줄바꿈을 그대로 보여줘요. ('K-POP'이 'K-'와 'POP'으로 갈라지지 않게)
+*/
+#features .item-title { white-space: pre-line; }
+
+/* ---------- 가이드 사진 ----------
+   2-content.js 의 guides 글마다 image 를 넣으면 보여요. (가로 1200×630 비율)
+   목록 카드: 카드 맨 위에 가득 차게 / 글: 짧은 답 아래
+*/
+.guide-thumb { margin: -36px -32px 8px; aspect-ratio: 1200 / 630; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; background: var(--light-bg-alt, #e9ecf2); }
+.guide-thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+.guide-card:hover .guide-thumb-img { transform: scale(1.03); }
+.article-figure { margin: 32px 0 0; border-radius: var(--radius); overflow: hidden; aspect-ratio: 1200 / 630; background: var(--light-bg-alt, #e9ecf2); }
+.article-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 760px) {
+  .guide-thumb { margin: -28px -24px 8px; }
+  .article-figure { margin-top: 24px; }
+}
+
+/* ---------- 버튼 크기 ----------
+   글자 수와 상관없이 같은 크기로 보이게 최소 너비를 정해 두었어요. (글자가 아주 길면 그만큼만 늘어나요)
+   큰 버튼: 첫 화면, 맨 아래 안내 띠 / 작은 버튼: 섹션 제목 옆, 오시는 길 지도 버튼
+   휴대폰에서는 첫 화면·안내 띠 버튼이 한 줄을 반씩 똑같이 나눠 써요.
+   (core/layout.css 보다 앞에 불러와져서, 앞에 body 를 붙여 이 값이 이기게 했어요)
+*/
+body .button { min-width: 176px; height: 54px; padding: 0 22px; font-size: 17px; letter-spacing: -0.01em; }
+body .button-small { min-width: 148px; height: 46px; padding: 0 18px; font-size: 16px; }
+@media (max-width: 760px) {
+  body .hero .button-row .button, body .cta .button-row .button { flex: 1 1 0; min-width: 0; }
+  body .button:not(.button-small) { height: 52px; }
+}
+
+/* ---------- 사진이 없는 카드 (좌석 안내 등) ----------
+   사진을 넣기 전에는 회색 사진 상자 대신 위에 굵은 선 하나만 두고 글만 보여요.
+   2-content.js 에 image 를 넣으면 자동으로 사진 카드로 바뀌어요.
+*/
+.item-text-only { border-top: 2px solid var(--color-title); padding-top: 22px; }
+
+/* ---------- 메뉴 페이지 글자 색 ----------
+   분류 제목만 네이비이고, 메뉴 이름·가격은 검정, 설명·재료는 회색이에요.
+*/
+#menu .menu-name, #menu .menu-price { color: #1A1A1A; }
+#menu .menu-price small, #menu .menu-desc, #menu .menu-item .meta { color: #77787C; }
+
+/* ---------- 메뉴 페이지 '주문 안내' ----------
+   회색 상자 대신, 메뉴판 맨 아래 얇은 선 밑에 작은 글로 적어 두는 모양이에요.
+   항목 이름(위스키, 가격 등)은 화면에서 숨기고 문장만 보여요. (화면 읽기 프로그램에는 그대로 읽혀요)
+*/
+#menu .notes { margin-top: 64px; padding: 24px 0 0; background: none; border-radius: 0; border-top: 1px solid var(--color-line); }
+#menu .notes-title { margin-bottom: 8px; font-size: 15px; font-weight: 700; color: #1A1A1A; }
+#menu .notes .info-list { border: 0; }
+#menu .notes .info-row { display: block; padding: 2px 0; border: 0; }
+#menu .notes .info-row dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#menu .notes .info-row dd { font-size: 15px; color: #77787C; }
+#menu .notes .info-row dd::before { content: "· "; }
+
+/* ---------- 메뉴 페이지 맨 위 (가격 요약 + 분류 버튼) ----------
+   가격 요약: 얇은 테두리 상자, 항목 사이 세로선
+   분류 버튼: 2-content.js 메뉴 분류의 group(묶음) / groupEn(영문) / short(버튼 글자) 로 만들어요.
+             검정 테두리 버튼이고, 마우스를 올리거나 누르면 검정으로 채워져요.
+*/
+#menu .menu-summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 32px; padding: 16px 22px; background: #fff; border: 1px solid var(--color-line); border-radius: var(--button-radius); }
+/* 항목 앞 구분선: 줄이 바뀌어 맨 앞에 온 구분선은 왼쪽 29px 를 잘라서 숨겨요 */
+#menu .menu-summary-text { list-style: none; margin: 0 0 0 -29px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 0; clip-path: inset(0 0 0 29px); font-weight: 600; color: #1A1A1A; }
+#menu .menu-summary-text li::before { content: ""; display: inline-block; width: 1px; height: 13px; margin: 0 14px; vertical-align: -1px; background: #C9CBD1; }
+#menu .menu-summary .updated { font-size: 13px; color: #8A8B8F; }
+#menu .chips-grouped { display: grid; gap: 14px; margin-bottom: 22px; }
+#menu .chip-group { display: flex; align-items: center; gap: 20px; }
+#menu .chip-group-name { flex: 0 0 184px; display: flex; flex-direction: column; gap: 3px; }
+#menu .chip-group-en { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: var(--red); }
+#menu .chip-group-ko { font-family: var(--font-heading); font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: var(--navy); }
+#menu .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+#menu .chip { display: inline-flex; align-items: center; justify-content: center; min-width: 120px; height: 44px; padding: 0 16px; border-radius: var(--button-radius); background: #fff; border: 1.5px solid #1A1A1A; font-size: 15.5px; font-weight: 700; color: #1A1A1A; }
+#menu .chip:hover, #menu .chip:active, #menu .chip:focus-visible { background: #1A1A1A; border-color: #1A1A1A; color: var(--white); }
+#menu .legend { color: #77787C; }
+@media (max-width: 760px) {
+  #menu .menu-summary { padding: 14px 16px; }
+  #menu .menu-summary-text { display: block; margin-left: 0; clip-path: none; }
+  #menu .menu-summary-text li { padding: 2px 0; }
+  #menu .menu-summary-text li::before { content: none; }
+  #menu .chip-group { flex-direction: column; align-items: stretch; gap: 8px; }
+  #menu .chip-group-name { flex: none; flex-direction: row; align-items: baseline; gap: 8px; }
+  #menu .chip-group-ko { font-size: 18px; }
+  #menu .chip-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  #menu .chip { min-width: 0; padding: 0 6px; font-size: 14.5px; }
+}
