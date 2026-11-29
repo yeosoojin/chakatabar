@@ -304,6 +304,11 @@ a.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .footer-brand { font-family: var(--font-title); font-size: 22px; color: var(--white); margin-bottom: 14px !important; }
 .age-notice { display: inline-block; margin: 0 0 16px !important; padding: 2px 12px; border: 1px solid #44464d; border-radius: 6px; color: var(--white); font-weight: 600; font-size: 13px; }
 .footer-link { color: var(--white); text-decoration: none; font-weight: 700; }
+/* 맨 아래 인스타그램: 회색 설명 + 흰색 @아이디(밑줄) + 바깥 링크 화살표 */
+.footer-sns { display: flex; align-items: center; gap: 8px; }
+.footer-sns-link { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.footer-sns-link:hover { text-decoration-thickness: 2px; }
+.footer-sns-arrow { width: 14px; height: 14px; flex-shrink: 0; }
 
 /* ---------- 본문 바로가기 (키보드 사용자용) ---------- */
 .skip-link { position: absolute; left: 16px; top: -60px; z-index: 50; padding: 10px 16px; background: var(--accent); color: var(--accent-on); font-weight: 700; text-decoration: none; border-radius: var(--button-radius); }

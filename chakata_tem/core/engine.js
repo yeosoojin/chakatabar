@@ -870,7 +870,14 @@
       (ft.ageNotice ? '<p class="age-notice">' + ctx.t(ft.ageNotice) + "</p>" : "") +
       "<p>" + ctx.t([ft.company, ft.ceo, ft.businessNumber].filter(Boolean).join("  ·  ")) + "</p>" +
       "<p>" + ctx.t([fullAddress(ctx.B), ctx.C.phone].filter(Boolean).join("  ·  ")) + "</p>" +
-      (ctx.links.instagram ? "<p>" + ctx.a("@instagram", "footer-link", "Instagram") + "</p>" : "") +
+      // 인스타그램: 계정 이름(@아이디)과 바깥 링크 화살표를 보여서 '계정으로 가는 링크'로 읽히게
+      (ctx.links.instagram ? (function () {
+        var id = String(ctx.C.instagramId || "").replace(/^@/, "").trim();
+        var arrow = '<svg class="footer-sns-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        return '<p class="footer-sns"><span class="footer-sns-label">인스타그램</span>' +
+          ctx.a("@instagram", "footer-link footer-sns-link", "@" + esc(id) + arrow,
+            ' aria-label="' + esc(ctx.fill(b.name) + " 인스타그램 @" + id + " (새 창)") + '"') + "</p>";
+      })() : "") +
       '<p class="footer-copy">' + ctx.t(ft.copyright) + "</p></div>";
 
     return {
