@@ -237,6 +237,8 @@ a.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .notes-inline { margin: 80px 0 0; }
 .notes-inline + .menu-cat { margin-top: 32px; } /* 칸 위 안내는 아래 칸에 붙여요 */
 /* 묶음 대제목 (예: COCKTAIL 칵테일). 글자는 시트 메뉴분류 탭의 '묶음'·'묶음 영문' */
+/* 메뉴 페이지: 제목 띠 바로 아래부터 메뉴판이 시작되게 위 여백을 줄여요 */
+.section#menu { padding-top: 56px; }
 .menu-group { margin-top: 48px; }
 .menu-group + .menu-group { margin-top: 136px; }
 .menu-group-head { margin-bottom: 22px; }
@@ -411,6 +413,7 @@ a.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
   .legend { margin-bottom: 52px; }
   .legend-block { margin: 52px 0 26px; }
   .notes-inline + .menu-cat { margin-top: 26px; }
+  .section#menu { padding-top: 36px; }
   .menu-group { margin-top: 40px; }
   .menu-group + .menu-group { margin-top: 100px; }
   .menu-group-head { margin-bottom: 18px; }
