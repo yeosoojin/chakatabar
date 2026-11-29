@@ -437,6 +437,21 @@ else {
   for (const p of pages) if (!seen.has(expected(p.file))) err("sitemap.xml: 공개 페이지가 빠졌어요: " + expected(p.file));
 }
 
+// 4-1. rss.xml (가이드 글 RSS): 글 주소가 실제 페이지와 맞는지
+const rssFile = path.join(OUT, "rss.xml");
+if (fs.existsSync(rssFile)) {
+  const rss = fs.readFileSync(rssFile, "utf8");
+  const items = rss.match(/<item>[\s\S]*?<\/item>/g) || [];
+  let bad = 0;
+  for (const it of items) {
+    const link = decode((it.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || "");
+    if (!pages.some((p) => expected(p.file) === link)) { err("rss.xml: 실제 페이지가 없는 글 주소: " + link); bad++; }
+    if (!/<title>[^<]+<\/title>/.test(it)) { err("rss.xml: 제목이 없는 글이 있어요: " + link); bad++; }
+  }
+  if (!/<rss version="2\.0"/.test(rss)) err("rss.xml: RSS 2.0 형식이 아니에요.");
+  else if (!bad) pass("RSS");
+}
+
 // 5. robots.txt
 const robotsFile = path.join(OUT, "robots.txt");
 if (!fs.existsSync(robotsFile)) err("robots.txt 가 없어요.");

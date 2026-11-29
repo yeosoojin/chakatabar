@@ -916,6 +916,9 @@
       "  <title>" + esc(p.title) + "</title>\n" +
       '  <meta name="description" content="' + esc(p.description) + '">\n' +
       '  <link rel="canonical" href="' + esc(canonical) + '">\n' +
+      // 가이드 글 RSS (build.js 가 rss.xml 을 만들어요)
+      (SITE.guides && SITE.guides.show !== false && arr(SITE.guides.items).length
+        ? '  <link rel="alternate" type="application/rss+xml" title="' + esc(ctx.fill(b.name) + " 가이드") + '" href="' + esc(ctx.abs("rss.xml")) + '">\n' : "") +
       analyticsTags(SITE.analytics, opts.production) +
       '  <meta property="og:type" content="' + (p.path.indexOf("guide-") === 0 ? "article" : "website") + '">\n' +
       '  <meta property="og:locale" content="ko_KR">\n' +

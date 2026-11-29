@@ -293,6 +293,41 @@ async function main() {
   });
   write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.join("\n") + "\n</urlset>\n");
 
+  // rss.xml: 가이드 글 목록 (네이버 서치어드바이저 '요청 > RSS 제출'용 콘텐츠 피드. 새 글을 알려 주는 창구)
+  const fillName = (t) => String(t == null ? "" : t).replace(/\{name\}/g, (SITE.brand && SITE.brand.name) || "");
+  const rssDate = (d) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(d || ""))) return "";
+    const t = new Date(d + "T12:00:00+09:00");
+    return isNaN(t) ? "" : t.toUTCString();
+  };
+  const feed = guides.filter((g) => /^[a-z0-9-]+$/.test(g.slug || ""))
+    .map((g) => ({ g: g, date: g.published || g.updated || "" }))
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  if (feed.length) {
+    const x = engine.esc;
+    const brandName = fillName("{name}");
+    const lastDate = guides.map((g) => g.updated || g.published || "").filter(Boolean).sort().pop();
+    const items = feed.map(({ g, date }) => {
+      const link = base + "/guide-" + g.slug;
+      return "    <item>\n" +
+        "      <title>" + x(fillName(g.title)) + "</title>\n" +
+        "      <link>" + x(link) + "</link>\n" +
+        '      <guid isPermaLink="true">' + x(link) + "</guid>\n" +
+        (g.summary ? "      <description>" + x(fillName(g.summary)) + "</description>\n" : "") +
+        (rssDate(date) ? "      <pubDate>" + rssDate(date) + "</pubDate>\n" : "") +
+        "    </item>";
+    });
+    const guidePage = (SITE.pages && SITE.pages["guide.html"]) || {};
+    write("rss.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n' +
+      "    <title>" + x(brandName + " 가이드") + "</title>\n" +
+      "    <link>" + x(base + "/guide") + "</link>\n" +
+      "    <description>" + x(fillName(guidePage.description || guidePage.subtitle || brandName + " 이용 가이드")) + "</description>\n" +
+      "    <language>ko</language>\n" +
+      (rssDate(lastDate) ? "    <lastBuildDate>" + rssDate(lastDate) + "</lastBuildDate>\n" : "") +
+      '    <atom:link href="' + x(base + "/rss.xml") + '" rel="self" type="application/rss+xml"/>\n' +
+      items.join("\n") + "\n  </channel>\n</rss>\n");
+  }
+
   // robots.txt (검색·AI 수집기 모두 허용)
   write("robots.txt",
     "# 검색엔진과 AI 검색 수집기(Googlebot, bingbot, Yeti, OAI-SearchBot, PerplexityBot 등)가 모든 페이지를 읽을 수 있어요.\n" +
@@ -305,7 +340,7 @@ async function main() {
   console.log("\n✅ 공개용 페이지를 만들었어요 → dist 폴더");
   if (sheetNote) console.log("   " + sheetNote);
   for (const f of written) console.log("   · " + f);
-  console.log("   · sitemap.xml\n   · robots.txt");
+  console.log("   · sitemap.xml\n   · robots.txt" + (fs.existsSync(path.join(OUT, "rss.xml")) ? "\n   · rss.xml (가이드 글 RSS)" : ""));
   if (img.notes.length) {
     console.log("\n🖼  사진" + (img.sharp ? "" : " (sharp 없음: 원본 사용)"));
     for (const n of img.notes) console.log("   · " + n);
