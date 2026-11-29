@@ -913,6 +913,9 @@
     var art = opts.article ? findArticle(SITE, opts.article) : null;
     var shareSrc = art && art.image && !/\.svg$/i.test(art.image) ? art.image : b.shareImage;
     var share = shareSrc ? ctx.abs(shareSrc) : "";
+    // 사진이 바뀌면 주소 끝 ?v= 값도 바뀌어서, 카톡·SNS가 예전 미리보기 사진을 계속 쓰지 않아요 (build.js 가 계산)
+    var shareV = share && opts.ogVersions && opts.ogVersions[shareSrc];
+    if (shareV) share += (share.indexOf("?") < 0 ? "?" : "&") + "v=" + shareV;
     var ld = p.jsonld.map(function (o) {
       return '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, "\\u003c") + "</script>";
     }).join("\n  ");
