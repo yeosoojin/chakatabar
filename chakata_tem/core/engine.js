@@ -366,11 +366,12 @@
       var cats = arr(m.categories);
       var out = "";
       // 가격 요약이 없으면 칸 없이 최종 수정일만 작게
-      if (!m.summary && m.updated) {
+      var showUpdated = m.updated && !m.hideUpdated; // hideUpdated: 날짜 글자만 숨기고 검색용 날짜는 그대로
+      if (!m.summary && showUpdated) {
         out += '<p class="menu-updated">최종 수정일 <time datetime="' + esc(m.updated) + '">' + esc(m.updated) + "</time></p>";
       } else if (m.summary) {
         out += '<div class="menu-summary">' + (m.summary ? '<ul class="menu-summary-text">' + String(m.summary).split(/\s+·\s+/).map(function (x) { return "<li>" + ctx.t(x) + "</li>"; }).join("") + "</ul>" : "") +
-          (m.updated ? '<p class="updated">최종 수정일 <time datetime="' + esc(m.updated) + '">' + esc(m.updated) + "</time></p>" : "") + "</div>";
+          (showUpdated ? '<p class="updated">최종 수정일 <time datetime="' + esc(m.updated) + '">' + esc(m.updated) + "</time></p>" : "") + "</div>";
       }
       // feature: true 인 분류는 메뉴 위 버튼 없이 따로 보여요
       if (cats.filter(function (c) { return !c.feature; }).length > 1) {

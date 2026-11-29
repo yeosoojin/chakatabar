@@ -173,6 +173,8 @@
           if (d === null) warn("기본정보의 '메뉴 최종 수정일'은 2026-11-24 처럼 적어 주세요. (지금: " + v + ")");
           else menu.updated = d;
         },
+        // 체크하면 메뉴 페이지에 날짜 글자만 숨겨요. 검색용 날짜(sitemap·구조화 데이터)는 그대로 써요
+        "메뉴 최종 수정일 숨기기": function (v) { menu.hideUpdated = checked(v); },
         // sitemap.xml 의 lastmod 로 쓰여요 (빌드한 날짜가 아니라 글을 실제로 고친 날짜)
         "홈 최종 수정일": function (v) { pageDate("index.html", "홈 최종 수정일", v); },
         "후기·FAQ 최종 수정일": function (v) { pageDate("reviews.html", "후기·FAQ 최종 수정일", v); },
