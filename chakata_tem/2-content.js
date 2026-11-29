@@ -456,6 +456,16 @@ const SITE = {
       },
       // 잔만 파는 메뉴는 price 만, 병만 파는 메뉴는 bottlePrice 만 적어요. (같은 칸에 병 가격이 있으면 '잔'·'병' 표시가 붙어요)
       {
+        name: "브랜디",
+        group: "기타 주류", groupEn: "OTHER DRINKS", short: "브랜디", // 메뉴 위 버튼: 묶음 이름 / 영문 / 버튼 글자
+        description: "",
+        items: [
+          { name: "헤네시 V.S.O.P", description: "Hennessy V.S.O.P", tags: [], strength: "", price: "13,000원", bottlePrice: "230,000원", badge: "", image: "" },
+          { name: "레미마틴 V.S.O.P", description: "Remy Martin V.S.O.P", tags: [], strength: "", price: "13,000원", bottlePrice: "230,000원", badge: "", image: "" },
+          { name: "샤또 뒤 브뤼이 깔바도스", description: "Chateau du Breuil Calvados V.S.O.P", tags: [], strength: "", price: "11,000원", bottlePrice: "", badge: "", image: "" },
+        ],
+      },
+      {
         name: "와인",
         group: "기타 주류", groupEn: "OTHER DRINKS", short: "와인", // 메뉴 위 버튼: 묶음 이름 / 영문 / 버튼 글자
         description: "",
@@ -469,16 +479,6 @@ const SITE = {
           { sub: "레드 와인", name: "콥케 파인 루비 포트", description: "Kopke Fine Ruby Port · Portugal / 주정강화와인 / sweet", tags: [], strength: "", price: "10,000원", bottlePrice: "50,000원", badge: "", image: "" },
           { sub: "레드 와인", name: "콘티 제카 돈나 마르지아 프리미티보", description: "Conti Zecca Donna Marzia Primitivo · Italy / Primitivo 100%", tags: [], strength: "", price: "", bottlePrice: "75,000원", badge: "", image: "" },
           { sub: "레드 와인", name: "도멘 드 레뀌, 노비스 시라", description: "Domaine de L'Ecu Nobis Syrah · France / Syrah 100%", tags: [], strength: "", price: "", bottlePrice: "85,000원", badge: "", image: "" },
-        ],
-      },
-      {
-        name: "브랜디",
-        group: "기타 주류", groupEn: "OTHER DRINKS", short: "브랜디", // 메뉴 위 버튼: 묶음 이름 / 영문 / 버튼 글자
-        description: "",
-        items: [
-          { name: "헤네시 V.S.O.P", description: "Hennessy V.S.O.P", tags: [], strength: "", price: "13,000원", bottlePrice: "230,000원", badge: "", image: "" },
-          { name: "레미마틴 V.S.O.P", description: "Remy Martin V.S.O.P", tags: [], strength: "", price: "13,000원", bottlePrice: "230,000원", badge: "", image: "" },
-          { name: "샤또 뒤 브뤼이 깔바도스", description: "Chateau du Breuil Calvados V.S.O.P", tags: [], strength: "", price: "11,000원", bottlePrice: "", badge: "", image: "" },
         ],
       },
       {
