@@ -30,7 +30,7 @@ const SITE = {
      canonical, sitemap.xml, robots.txt, 공유 미리보기(og), 검색용 구조화 데이터(JSON-LD)의
      모든 주소가 이 값으로 자동으로 만들어져요.
   */
-  siteUrl: "https://chakatabar.vercel.app",
+  siteUrl: "https://barchakata.kr",
 
   /* ---------- 방문 분석·검색엔진 등록 (★ 정식 공개 직전에 채우세요) ----------
      발급받은 값만 넣으면 모든 페이지 <head> 에 자동으로 들어가요. 도메인을 바꿀 때 siteUrl 과 함께 챙기세요.

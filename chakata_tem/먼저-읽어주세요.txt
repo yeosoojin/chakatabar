@@ -94,9 +94,16 @@
   1. Vercel → 프로젝트 → Settings → Domains 에서 도메인 추가
   2. 2-content.js 의 siteUrl 한 곳만 새 주소로 바꾸고 올리기
      → canonical, sitemap, robots.txt, 공유 미리보기, JSON-LD 주소가 모두 함께 바뀌어요.
-  3. 예전 주소(chakatabar.vercel.app)도 계속 열리지만, 모든 페이지의 canonical 이 새 도메인을 가리켜서
-     검색엔진에는 새 도메인이 대표 주소라고 알려줘요.
+  3. 예전 주소(chakatabar.vercel.app)로 들어오면 vercel.json 의 리디렉션으로 새 도메인의 같은 페이지로 넘어가요.
+     (다른 주소로 옮길 때는 vercel.json 의 "has" 안 host 값과 destination 을 함께 바꿔요)
   4. 구글 서치 콘솔·네이버 서치어드바이저에 새 도메인과 sitemap.xml 을 다시 등록
+
+■ 주소에 .html 이 붙지 않아요 (vercel.json 의 "cleanUrls": true)
+
+  공개 주소는 barchakata.kr/menu, barchakata.kr/guide-first-whisky 처럼 .html 없이 나가요.
+  파일 이름(menu.html 등)과 2-content.js·관리 시트에 적는 링크(menu.html, index.html#location)는 그대로 둬도
+  공개할 때 자동으로 .html 없는 주소로 바뀌어요. 예전 .html 주소로 들어와도 새 주소로 넘어가요.
+  cleanUrls 를 지우면 .html 없는 주소가 열리지 않으니 지우지 마세요. (검사에서 오류로 알려줘요)
 
 ■ 페이지 주소를 바꿀 때 (예: menu.html → drinks.html)
 

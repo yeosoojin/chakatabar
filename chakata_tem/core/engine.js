@@ -106,6 +106,13 @@
     }
     return "";
   }
+  // 공개용 주소에서 .html 을 떼요 (Vercel cleanUrls 와 같은 규칙): menu.html → menu, index.html → "" (홈)
+  // 페이지 파일이 아니면 null
+  function cleanPath(p) {
+    var m = String(p == null ? "" : p).trim().match(/^(?:\.\/|\/)?([A-Za-z0-9_-]+)\.html((?:[?#].*)?)$/);
+    if (!m) return null;
+    return (m[1] === "index" ? "" : m[1]) + (m[2] || "");
+  }
   function isDate(d) { return /^\d{4}-\d{2}-\d{2}$/.test(String(d || "")); }
   function maxDate(list) {
     return list.filter(isDate).sort().pop() || "";
@@ -136,6 +143,8 @@
       if (p == null) return "";
       if (p === "") return ctx.base + "/";
       if (/^https?:/i.test(p)) return p;
+      var cp = cleanPath(p);
+      if (cp !== null) return ctx.base + "/" + cp;
       return ctx.base + "/" + String(p).replace(/^\.?\//, "");
     };
 
@@ -159,9 +168,11 @@
       // 미리보기에서는 가이드 글 주소(guide-주소.html)를 guide.html?a=주소 로 바꿔요
       var gm = u.match(/^(?:\.\/)?guide-([a-z0-9-]+)\.html(#.*)?$/);
       if (gm && ctx.mode !== "static") return ctx.articleHref(gm[1]) + (gm[2] || "");
-      // 공개용에서는 홈 주소를 / 하나로 (index.html 은 / 로 영구 이동돼요)
-      var im = u.match(/^(?:\.\/|\/)?index\.html(#.*)?$/);
-      if (im && ctx.mode === "static") return "/" + (im[1] || "");
+      // 공개용에서는 .html 없는 주소로: index.html → /, menu.html → /menu (vercel.json cleanUrls)
+      if (ctx.mode === "static") {
+        var cp = cleanPath(u);
+        if (cp !== null) return "/" + cp;
+      }
       return u;
     };
     ctx.a = function (href, cls, inner, extra) {
@@ -188,7 +199,7 @@
       return "<img" + attrs + " onerror=\"this.classList.add('img-missing');this.removeAttribute('src')\">";
     };
     ctx.articleHref = function (slug) {
-      return ctx.mode === "static" ? "guide-" + slug + ".html" : "guide.html?a=" + encodeURIComponent(slug);
+      return ctx.mode === "static" ? "/guide-" + slug : "guide.html?a=" + encodeURIComponent(slug);
     };
     // 섹션 제목: 왼쪽 정렬. action 은 제목 오른쪽(휴대폰은 아래)에 붙는 버튼·링크
     ctx.head = function (d, action) {
@@ -964,6 +975,7 @@
     lastmodFor: lastmodFor,
     priceNumber: priceNumber,
     priceRange: priceRange,
+    cleanPath: cleanPath,
     esc: esc,
   };
 });

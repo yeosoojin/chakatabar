@@ -1,7 +1,23 @@
 {
   "buildCommand": "node build.js && node validate.js",
   "outputDirectory": "dist",
+  "cleanUrls": true,
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": true }
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "chakatabar.vercel.app"
+        }
+      ],
+      "destination": "https://barchakata.kr/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    }
   ]
 }

@@ -160,7 +160,15 @@ if (/example\.(com|org|net)|localhost|127\.0\.0\.1/i.test(base)) exampleIssue("s
 // 2. 페이지 모으기
 const pageFiles = fs.readdirSync(OUT).filter((f) => f.endsWith(".html")).sort();
 const pages = pageFiles.map(parsePage);
-const expected = (f) => base + "/" + (f === "index.html" ? "" : f);
+// 공개 주소는 .html 없이 (menu.html → /menu). vercel.json 의 cleanUrls 가 있어야 열려요
+const expected = (f) => base + "/" + engine.cleanPath(f);
+// 주소 → 실제 파일 (/menu → menu.html, / → index.html)
+const fileFor = (pathname) => {
+  const f = decodeURIComponent(String(pathname || "").replace(/^\//, ""));
+  if (f === "") return "index.html";
+  if (!path.extname(f) && fs.existsSync(path.join(OUT, f + ".html"))) return f + ".html";
+  return f;
+};
 
 let vercel = {};
 try { vercel = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8")); } catch (e) { err("vercel.json 을 읽지 못했어요: " + e.message); }
@@ -206,9 +214,9 @@ for (const p of pages) {
     let u;
     try { u = new URL(href, want); } catch (e) { err(where + "잘못된 링크: " + href); continue; }
     if (u.host !== host) continue; // 바깥 사이트
-    let file = decodeURIComponent(u.pathname.replace(/^\//, ""));
     if (redirectSources.has(u.pathname)) { err(where + "리디렉션되는 옛 주소로 연결돼요: " + href + " → 새 주소로 바꿔 주세요."); continue; }
-    if (file === "" ) file = "index.html";
+    if (/\.html$/i.test(u.pathname)) { err(where + ".html 이 붙은 주소로 연결돼요(한 번 더 넘어가요): " + href); continue; }
+    const file = fileFor(u.pathname);
     if (!fs.existsSync(path.join(OUT, file))) { err(where + "깨진 내부 링크: " + href); continue; }
     if (u.hash && u.hash.length > 1) {
       const target = pages.find((x) => x.file === file);
@@ -378,7 +386,7 @@ for (const p of pages) {
       if (li.position !== i + 1) err(where + "BreadcrumbList 순서 번호가 이상해요.");
       if (!li.item || !li.item.startsWith(base + "/")) err(where + "BreadcrumbList 주소가 siteUrl 로 시작하지 않아요: " + li.item);
       else {
-        const f = li.item.slice(base.length + 1) || "index.html";
+        const f = fileFor("/" + li.item.slice(base.length + 1));
         if (!fs.existsSync(path.join(OUT, f))) err(where + "BreadcrumbList 주소의 페이지가 없어요: " + li.item);
       }
     });
@@ -412,7 +420,7 @@ else {
     if (seen.has(loc)) err("sitemap.xml: 같은 주소가 두 번 있어요: " + loc);
     seen.add(loc);
     if (!loc.startsWith(base + "/")) err("sitemap.xml: siteUrl 로 시작하지 않는 주소: " + loc);
-    if (/index\.html$/.test(loc)) err("sitemap.xml: index.html 대신 / 를 써야 해요: " + loc);
+    if (/\.html$/.test(loc)) err("sitemap.xml: .html 없는 주소를 써야 해요: " + loc);
     const page = pages.find((p) => expected(p.file) === loc);
     if (!page) err("sitemap.xml: 실제 페이지가 없는 주소: " + loc);
     if (lastmod) {
@@ -435,7 +443,7 @@ if (!fs.existsSync(robotsFile)) err("robots.txt 가 없어요.");
 else {
   const txt = fs.readFileSync(robotsFile, "utf8");
   const bots = ["OAI-SearchBot", "Googlebot", "PerplexityBot", "bingbot", "Yeti"];
-  const paths = ["/"].concat(pages.map((p) => "/" + (p.file === "index.html" ? "" : p.file)), ["/1-design.css", "/core/layout.css", "/images/logo.svg"]);
+  const paths = ["/"].concat(pages.map((p) => "/" + engine.cleanPath(p.file)), ["/1-design.css", "/core/layout.css", "/images/logo.svg"]);
   for (const bot of bots) {
     const blocked = paths.filter((pt) => !robotsAllows(txt, bot, pt));
     if (blocked.length) err("robots.txt: " + bot + " 가 막혀 있어요: " + blocked.join(", "));
@@ -449,6 +457,7 @@ else {
 
 // 6. vercel.json (리디렉션, 검색 차단 헤더)
 const redirects = vercel.redirects || [];
+if (vercel.cleanUrls !== true) err("vercel.json: \"cleanUrls\": true 가 없어요. .html 없는 주소(/menu 등)가 열리지 않아요.");
 const homeRedirect = redirects.find((r) => r.source === "/index.html");
 if (!homeRedirect || homeRedirect.destination !== "/" || homeRedirect.permanent !== true) err("vercel.json: /index.html → / 영구 리디렉션(permanent: true)이 없어요.");
 else pass("리디렉션");

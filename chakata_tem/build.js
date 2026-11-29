@@ -287,7 +287,7 @@ async function main() {
 
   // sitemap.xml: 대표 주소만 (홈은 / ), lastmod 는 글을 실제로 고친 날짜만 (모르면 빼요)
   const urls = written.map((f) => {
-    const loc = base + "/" + (f === "index.html" ? "" : f);
+    const loc = base + "/" + engine.cleanPath(f); // .html 없는 주소 (vercel.json cleanUrls)
     if (!lastmod[f]) warnings.push(f + " 의 수정 날짜가 없어서 sitemap 에 lastmod 를 넣지 않았어요. (2-content.js pages 의 updated)");
     return "  <url>\n    <loc>" + engine.esc(loc) + "</loc>\n" + (lastmod[f] ? "    <lastmod>" + lastmod[f] + "</lastmod>\n" : "") + "  </url>";
   });
