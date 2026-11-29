@@ -44,7 +44,7 @@ body {
 }
 img { max-width: 100%; height: auto; display: block; } /* height:auto — width·height 속성이 있어도 CSS 비율을 따르게 */
 a { color: inherit; }
-h1, h2, h3, h4 { margin: 0; line-height: 1.35; }
+h1, h2, h3, h4, h5, h6 { margin: 0; line-height: 1.35; }
 .wrap { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 32px; }
 .narrow { max-width: 820px; }
 .img-missing { background: var(--color-card); min-height: 160px; width: 100%; }
@@ -235,7 +235,17 @@ a.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .notes .info-list { border-top: 0; }
 .notes .info-row:last-child { border-bottom: 0; }
 .notes-inline { margin: 80px 0 0; }
-.notes-inline + .menu-cat { margin-top: 32px; } /* 칸 위 안내(위스키 주문 안내)는 아래 칸에 붙여요 */
+.notes-inline + .menu-cat { margin-top: 32px; } /* 칸 위 안내는 아래 칸에 붙여요 */
+/* 묶음 대제목 (예: COCKTAIL 칵테일). 글자는 시트 메뉴분류 탭의 '묶음'·'묶음 영문' */
+.menu-group { margin-top: 72px; }
+.menu-group + .menu-group { margin-top: 136px; }
+.menu-group-head { margin-bottom: 30px; }
+.menu-group-en { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: var(--color-accent-text); }
+.menu-group-title { font-family: var(--font-heading); font-weight: 800; letter-spacing: -0.03em; font-size: min(44px, 10vw); line-height: 1.2; color: var(--color-title); }
+/* 대제목 바로 아래 안내 (칵테일 주문 안내, 위스키 주문 안내): 아래 첫 칸에 붙여요 */
+.menu-group .menu-group-intro { margin: 0 0 36px; }
+.menu-group .legend { font-size: 15px; }
+#menu .menu-group .notes.menu-group-intro { margin: 0 0 36px; padding: 0; border: 0; border-radius: 0; background: none; }
 
 /* ---------- 이벤트 ---------- */
 .event-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
@@ -401,6 +411,11 @@ a.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
   .legend { margin-bottom: 52px; }
   .legend-block { margin: 52px 0 26px; }
   .notes-inline + .menu-cat { margin-top: 26px; }
+  .menu-group { margin-top: 52px; }
+  .menu-group + .menu-group { margin-top: 100px; }
+  .menu-group-head { margin-bottom: 24px; }
+  .menu-group-title { font-size: 34px; }
+  .menu-group .menu-group-intro, #menu .menu-group .notes.menu-group-intro { margin-bottom: 28px; }
   .legend-block .legend { margin-bottom: 0; }
   .menu-cat-title { font-size: 24px; }
   .menu-cards { grid-template-columns: 1fr 1fr; gap: 24px 14px; }

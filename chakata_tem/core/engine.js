@@ -395,19 +395,27 @@
           out += '<nav class="chips" aria-label="메뉴 분류">' + cats.map(function (c, i) { return c.feature ? "" : chip(c, i); }).join("") + "</nav>";
         }
       }
-      if (m.legend) {
-        out += m.legendTitle
-          ? '<div class="legend-block"><h2 class="notes-title legend-title">' + ctx.t(m.legendTitle) + '</h2><p class="legend">' + ctx.t(m.legend) + "</p></div>"
-          : '<p class="legend">' + ctx.t(m.legend) + "</p>";
-      }
-      // 주문 안내(notes): before 에 묶음·칸 이름(예: "위스키")을 적으면 그 칸 바로 위에, 없으면 맨 아래에 보여요
+      // 묶음(group)이 있으면 묶음마다 대제목(예: COCKTAIL 칵테일)을 달아요. 그때 칸 제목은 h3, 메뉴 이름은 h4
+      var gname = function (c) { return String((c && c.group) || "").trim(); };
+      var grouped = cats.some(gname);
+      var h = function (lv) { return "h" + Math.min(6, lv + (grouped ? 1 : 0)); };
+      // 메뉴 안내 문구(legend): legendGroup 에 묶음 이름(예: "칵테일")을 적으면 그 대제목 바로 아래, 없으면 맨 위
+      var legendGroup = grouped ? String(m.legendGroup || "").trim() : "";
+      if (legendGroup && !cats.some(function (c) { return gname(c) === legendGroup; })) legendGroup = "";
+      var legendHtml = function (tag, cls) {
+        return m.legendTitle
+          ? '<div class="legend-block' + (cls ? " " + cls : "") + '"><' + tag + ' class="notes-title legend-title">' + ctx.t(m.legendTitle) + "</" + tag + '><p class="legend">' + ctx.t(m.legend) + "</p></div>"
+          : '<p class="legend' + (cls ? " " + cls : "") + '">' + ctx.t(m.legend) + "</p>";
+      };
+      if (m.legend && !legendGroup) out += legendHtml("h2");
+      // 주문 안내(notes): before 에 묶음 이름(예: "위스키")을 적으면 그 대제목 바로 아래, 칸 이름이면 그 칸 바로 위, 없으면 맨 아래
       var n = m.notes;
       var nl = n ? ctx.infoList(n.rows) : "";
       var notesBefore = n && String(n.before || "").trim();
       var notesDone = !nl;
-      var notesBlock = function (tag) {
+      var notesBlock = function (tag, cls) {
         notesDone = true;
-        return '<aside class="notes' + (tag === "h2" ? " notes-inline" : "") + '"><' + tag + ' class="notes-title">' + ctx.t(n.title) + "</" + tag + ">" + nl + "</aside>";
+        return '<aside class="notes' + (cls ? " " + cls : "") + '"><' + tag + ' class="notes-title">' + ctx.t(n.title) + "</" + tag + ">" + nl + "</aside>";
       };
       // 주의사항(notes): "- "로 시작하는 줄은 목록, "* "로 시작하는 줄은 강조 문단, **글자**는 굵게
       var notesHtml = function (notes) {
@@ -426,15 +434,28 @@
         flush();
         return html ? '<div class="menu-notes">' + (m.notesLabel ? '<p class="menu-notes-label">' + ctx.t(m.notesLabel) + "</p>" : "") + html + "</div>" : "";
       };
+      var curGroup = "", groupNo = 0, groupOpen = false;
       cats.forEach(function (c, i) {
-        if (!notesDone && notesBefore && [c.group, c.name, c.short].some(function (x) { return String(x || "").trim() === notesBefore; })) out += notesBlock("h2");
+        // 묶음이 바뀌면 대제목. 묶음이 빈 칸(예: 따로 보이는 메뉴)은 앞 묶음에 이어서 보여요
+        var g = gname(c);
+        if (g && g !== curGroup) {
+          if (groupOpen) out += "</div>";
+          curGroup = g; groupNo += 1; groupOpen = true;
+          var en = c.groupEn || (cats.filter(function (x) { return gname(x) === g && x.groupEn; })[0] || {}).groupEn || "";
+          out += '<div class="menu-group" id="menu-group-' + groupNo + '"><div class="menu-group-head">' +
+            (en ? '<p class="menu-group-en" aria-hidden="true">' + ctx.t(en) + "</p>" : "") +
+            '<h2 class="menu-group-title">' + ctx.t(g) + "</h2></div>";
+          if (m.legend && legendGroup === g) out += legendHtml("h3", "menu-group-intro");
+          if (!notesDone && notesBefore === g) out += notesBlock("h3", "menu-group-intro");
+        }
+        if (!notesDone && notesBefore && [c.group, c.name, c.short].some(function (x) { return String(x || "").trim() === notesBefore; })) out += notesBlock(h(2), "notes-inline");
         var photos = arr(c.items).some(function (it) { return it.image; });
         // 같은 칸에 병 가격이 있는 메뉴가 하나라도 있으면 '잔'·'병' 표시를 붙여요 (잔만, 병만 파는 메뉴도 헷갈리지 않게)
         var labeled = arr(c.items).some(function (it) { return it.bottlePrice; });
         // sub(작은 제목)가 있으면 칸 안에서 나눠 보여요 (예: 와인 → 화이트 와인 / 레드 와인). 그때 메뉴 이름은 h4
         var subbed = arr(c.items).some(function (it) { return it.sub; });
         var itemHtml = function (it, tag, cls) {
-          tag = tag || (subbed ? "h4" : "h3");
+          tag = tag || (subbed ? h(4) : h(3));
           var price = labeled
             ? (it.price ? '<span class="price-line"><small>' + ctx.t(m.glassLabel || "잔") + "</small> " + ctx.t(it.price) + "</span>" : "") +
               (it.bottlePrice ? '<span class="price-line"><small>' + ctx.t(m.bottleLabel || "병") + "</small> " + ctx.t(it.bottlePrice) + "</span>" : "")
@@ -449,9 +470,9 @@
         if (c.feature) {
           var one = arr(c.items).length === 1;
           out += '<div class="menu-cat menu-feature" id="menu-' + (i + 1) + '">' +
-            (one ? "" : '<div class="menu-cat-head"><h2 class="menu-cat-title">' + ctx.t(c.name) + "</h2></div>") +
+            (one ? "" : '<div class="menu-cat-head"><' + h(2) + ' class="menu-cat-title">' + ctx.t(c.name) + "</" + h(2) + "></div>") +
             (c.description ? '<p class="menu-cat-desc menu-feature-desc">' + ctx.t(c.description) + "</p>" : "") +
-            arr(c.items).map(function (it) { return itemHtml(it, one ? "h2" : "h3", "menu-item menu-feature-card"); }).join("") + "</div>";
+            arr(c.items).map(function (it) { return itemHtml(it, one ? h(2) : h(3), "menu-item menu-feature-card"); }).join("") + "</div>";
           return;
         }
         var listCls = photos ? "menu-cards" : "menu-list";
@@ -465,16 +486,17 @@
             g.items.push(it);
           });
           body = subs.map(function (g) {
-            return '<div class="menu-sub">' + (g.name ? '<h3 class="menu-sub-title">' + ctx.t(g.name) + "</h3>" : "") +
+            return '<div class="menu-sub">' + (g.name ? "<" + h(3) + ' class="menu-sub-title">' + ctx.t(g.name) + "</" + h(3) + ">" : "") +
               '<div class="' + listCls + '">' + g.items.map(function (it) { return itemHtml(it); }).join("") + "</div></div>";
           }).join("");
         } else {
           body = '<div class="' + listCls + '">' + arr(c.items).map(function (it) { return itemHtml(it); }).join("") + "</div>";
         }
-        out += '<div class="menu-cat" id="menu-' + (i + 1) + '"><div class="menu-cat-head"><h2 class="menu-cat-title">' + ctx.t(c.name) + "</h2>" +
+        out += '<div class="menu-cat" id="menu-' + (i + 1) + '"><div class="menu-cat-head"><' + h(2) + ' class="menu-cat-title">' + ctx.t(c.name) + "</" + h(2) + ">" +
           (c.description ? '<p class="menu-cat-desc">' + ctx.t(c.description) + "</p>" : "") + "</div>" + body + "</div>";
       });
-      if (!notesDone) out += notesBlock("h3");
+      if (groupOpen) out += "</div>";
+      if (!notesDone) out += notesBlock(grouped ? "h2" : "h3");
       return ctx.section("menu", null, out);
     },
 
