@@ -13,7 +13,7 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  var TABS = ["기본정보", "홈 문구", "영업시간", "메뉴", "메뉴분류", "주문안내", "가이드", "FAQ", "후기", "이벤트"];
+  var TABS = ["기본정보", "페이지 문구", "영업시간", "메뉴", "메뉴분류", "주문안내", "가이드", "FAQ", "후기", "이벤트"];
   var DAY = { "월": "Mo", "화": "Tu", "수": "We", "목": "Th", "금": "Fr", "토": "Sa", "일": "Su" };
   var DAY_ORDER = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
   var STRENGTH = ["약", "중", "강"];
@@ -23,6 +23,7 @@
   function pad(n) { n = Number(n); return (n < 10 ? "0" : "") + n; }
   function checked(v) { return /^(TRUE|Y|YES|O|V|✓|✔|예)$/i.test(str(v)); }
   function obj(parent, key) { if (!parent[key] || typeof parent[key] !== "object") parent[key] = {}; return parent[key]; }
+  function arr0(v) { return Array.isArray(v) ? v : []; }
   function rowNo(r) { return r && r._row ? r._row + "행" : ""; }
 
   // 비어 있는 줄(체크박스만 있는 줄 포함)은 빼요
@@ -198,10 +199,12 @@
       });
     }
 
-    // 1-1. 홈 문구 (항목 / 값). 값을 비우면 2-content.js 문구를 그대로 써요. 탭이 없어도 괜찮아요
-    var homeRows = rowsOf(data, "홈 문구");
+    // 1-1. 페이지 문구 (항목 / 값 / 숨기기). 값을 비우면 2-content.js 문구를 그대로 써요. 탭이 없어도 괜찮아요
+    //      '숨기기'에 체크하면 그 글이 안 보여요 (번호 카드의 제목·이름 줄이면 카드가 통째로 안 보여요)
+    var homeTab = data["페이지 문구"] ? "페이지 문구" : "홈 문구"; // 예전 탭 이름도 읽어요
+    var homeRows = rowsOf(data, homeTab);
     if (homeRows) {
-      stats.tabs.push("홈 문구");
+      stats.tabs.push(homeTab);
       stats.home = homeRows.length;
       var setPath = function (path, v) {
         var o = SITE;
@@ -235,7 +238,14 @@
         "맨 아래 안내 문구": ["cta", "text"],
         "맨 아래 버튼 1": ["cta", "primaryButton", "text"],
         "맨 아래 버튼 2": ["cta", "secondaryButton", "text"],
+        "메뉴 페이지 소개": ["pages", "menu.html", "subtitle"],
+        "가이드 페이지 소개": ["pages", "guide.html", "subtitle"],
+        "후기 페이지 소개": ["pages", "reviews.html", "subtitle"],
       };
+      // 숨기기를 쓸 수 있는 줄 (제목·버튼은 비면 화면이 어색해져서 숨기지 않아요)
+      var HIDEABLE = { "첫 화면 소개": 1, "추천 설명": 1, "특별한 한 잔 설명": 1, "이유 설명": 1, "좌석 설명": 1, "좌석 아래 안내": 1,
+        "후기 설명": 1, "맨 아래 안내 문구": 1, "메뉴 페이지 소개": 1, "가이드 페이지 소개": 1, "후기 페이지 소개": 1 };
+      var dropItems = {};
       // 번호가 붙은 칸 (예: 추천 1 제목). 사진이 있는 칸(이유·좌석)은 사진이 있는 번호까지만 고칠 수 있어요
       var HOME_LISTS = [
         { re: /^추천\s*(\d+)\s*(제목|설명)$/, sec: "audience", keys: { "제목": "who", "설명": "situation" }, canAdd: true },
@@ -243,25 +253,40 @@
         { re: /^좌석\s*(\d+)\s*(이름|설명)$/, sec: "space", keys: { "이름": "name", "설명": "description" } },
       ];
       homeRows.forEach(function (r) {
-        var k = str(r["항목"]), v = str(r["값"]);
+        var k = str(r["항목"]), v = str(r["값"]), hide = checked(r["숨기기"]);
         if (!k) return;
-        if (HOME[k]) { if (v) setPath(HOME[k], v); return; }
+        if (HOME[k]) {
+          if (hide && HIDEABLE[k]) setPath(HOME[k], "");
+          else { if (hide) warn(homeTab + "의 '" + k + "'은 숨길 수 없어서 그대로 보여요."); if (v) setPath(HOME[k], v); }
+          return;
+        }
         for (var i = 0; i < HOME_LISTS.length; i++) {
           var L = HOME_LISTS[i], m = k.match(L.re);
           if (!m) continue;
+          if (hide) {
+            var hs = obj(SITE, L.sec), hn = Number(m[1]);
+            if (!Array.isArray(hs.items) || hn < 1 || hn > hs.items.length) return;
+            if (m[2] === "설명") hs.items[hn - 1][L.keys[m[2]]] = "";
+            else (dropItems[L.sec] = dropItems[L.sec] || {})[hn - 1] = true; // 제목·이름 줄을 숨기면 카드째 숨겨요
+            return;
+          }
           if (!v) return;
           var sec = obj(SITE, L.sec);
           sec.items = Array.isArray(sec.items) ? sec.items : [];
           var n = Number(m[1]);
           if (n < 1) return;
           if (n > sec.items.length) {
-            if (!L.canAdd || n > sec.items.length + 1) { warn("홈 문구의 '" + k + "'은 사진이 있는 칸이 없어서 쓰지 않았어요. 칸을 늘리려면 관리자에게 사진과 함께 알려 주세요."); return; }
+            if (!L.canAdd || n > sec.items.length + 1) { warn(homeTab + "의 '" + k + "'은 사진이 있는 칸이 없어서 쓰지 않았어요. 칸을 늘리려면 관리자에게 사진과 함께 알려 주세요."); return; }
             sec.items.push({ icon: "" });
           }
           sec.items[n - 1][L.keys[m[2]]] = v;
           return;
         }
-        warn("홈 문구의 '" + k + "' 항목은 홈페이지에서 쓰지 않아요. 항목 이름을 바꾸지 않았는지 확인해 주세요.");
+        warn(homeTab + "의 '" + k + "' 항목은 홈페이지에서 쓰지 않아요. 항목 이름을 바꾸지 않았는지 확인해 주세요.");
+      });
+      Object.keys(dropItems).forEach(function (sec) {
+        var s = obj(SITE, sec);
+        s.items = arr0(s.items).filter(function (_, idx) { return !dropItems[sec][idx]; });
       });
     }
 
@@ -463,7 +488,7 @@
   // 결과 한 줄 요약
   function summary(st) {
     var parts = [];
-    if (st.home != null) parts.push("홈 문구 " + st.home + "줄");
+    if (st.home != null) parts.push("페이지 문구 " + st.home + "줄");
     if (st.menu != null) parts.push("메뉴 " + st.menu + "개");
     if (st.guides != null) parts.push("가이드 " + st.guides + "편");
     if (st.faq != null) parts.push("FAQ " + st.faq + "개");

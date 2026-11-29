@@ -265,7 +265,7 @@
       return '<section class="hero" id="hero">' + ctx.img(h.image, h.imageAlt, "hero-bg", true, { priority: true, sizes: "100vw" }) +
         '<div class="hero-dim"></div><div class="wrap"><div class="hero-content">' + top +
         '<h1 class="hero-title title-font">' + ctx.t(h.title) + "</h1>" +
-        '<p class="hero-desc">' + ctx.t(h.description) + "</p>" +
+        (h.description ? '<p class="hero-desc">' + ctx.t(h.description) + "</p>" : "") +
         '<div class="button-row">' + ctx.btn(h.primaryButton, "button") + ctx.btn(h.secondaryButton, "button button-light") + "</div>" +
         (note ? '<p class="hero-note">' + ctx.t(note) + "</p>" : "") +
         "</div></div></section>";
@@ -275,7 +275,7 @@
       var cards = arr(a.items).map(function (it) {
         return '<article class="icon-card">' + ctx.icon(it.icon) +
           '<h3 class="icon-card-title">' + ctx.t(it.who) + "</h3>" +
-          '<p class="icon-card-text">' + ctx.t(it.situation) + "</p></article>";
+          (it.situation ? '<p class="icon-card-text">' + ctx.t(it.situation) + "</p>" : "") + "</article>";
       }).join("");
       return ctx.section("audience", a, '<div class="icon-grid">' + cards + "</div>", { split: true });
     },
@@ -295,7 +295,7 @@
       var cards = arr(f.items).map(function (it) {
         return '<article class="item' + (it.image ? "" : " item-text-only") + '">' + (it.image ? '<div class="media">' + ctx.img(it.image, it.feature, "media-img") + "</div>" : "") +
           '<h3 class="item-title">' + ctx.t(it.feature) + "</h3>" +
-          '<p class="item-text">' + ctx.t(it.benefit) + "</p></article>";
+          (it.benefit ? '<p class="item-text">' + ctx.t(it.benefit) + "</p>" : "") + "</article>";
       }).join("");
       return ctx.section("features", f, '<div class="item-grid">' + cards + "</div>");
     },
@@ -304,7 +304,7 @@
       var cards = arr(s.items).map(function (it) {
         return '<article class="item' + (it.image ? "" : " item-text-only") + '">' + (it.image ? '<div class="media media-wide">' + ctx.img(it.image, it.name, "media-img") + "</div>" : "") +
           '<div class="item-row"><h3 class="item-title">' + ctx.t(it.name) + "</h3>" + (it.seats ? '<span class="item-sub">' + ctx.t(it.seats) + "</span>" : "") + "</div>" +
-          '<p class="item-text">' + ctx.t(it.description) + "</p></article>";
+          (it.description ? '<p class="item-text">' + ctx.t(it.description) + "</p>" : "") + "</article>";
       }).join("");
       return ctx.section("space", s, '<div class="item-grid">' + cards + "</div>" + (s.note ? '<p class="section-note">' + ctx.t(s.note) + "</p>" : ""));
     },
