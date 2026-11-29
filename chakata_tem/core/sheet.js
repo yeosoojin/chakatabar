@@ -13,7 +13,7 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  var TABS = ["기본정보", "영업시간", "메뉴", "메뉴분류", "주문안내", "가이드", "FAQ", "후기", "이벤트"];
+  var TABS = ["기본정보", "홈 문구", "영업시간", "메뉴", "메뉴분류", "주문안내", "가이드", "FAQ", "후기", "이벤트"];
   var DAY = { "월": "Mo", "화": "Tu", "수": "We", "목": "Th", "금": "Fr", "토": "Sa", "일": "Su" };
   var DAY_ORDER = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
   var STRENGTH = ["약", "중", "강"];
@@ -195,6 +195,73 @@
         if (!k) return;
         if (F[k]) F[k](str(r["값"]));
         else warn("기본정보의 '" + k + "' 항목은 홈페이지에서 쓰지 않아요. 항목 이름을 바꾸지 않았는지 확인해 주세요.");
+      });
+    }
+
+    // 1-1. 홈 문구 (항목 / 값). 값을 비우면 2-content.js 문구를 그대로 써요. 탭이 없어도 괜찮아요
+    var homeRows = rowsOf(data, "홈 문구");
+    if (homeRows) {
+      stats.tabs.push("홈 문구");
+      stats.home = homeRows.length;
+      var setPath = function (path, v) {
+        var o = SITE;
+        for (var i = 0; i < path.length - 1; i++) o = obj(o, path[i]);
+        o[path[path.length - 1]] = v;
+      };
+      var HOME = {
+        "첫 화면 큰 제목": ["hero", "title"],
+        "첫 화면 소개": ["hero", "description"],
+        "첫 화면 버튼 1": ["hero", "primaryButton", "text"],
+        "첫 화면 버튼 2": ["hero", "secondaryButton", "text"],
+        "추천 제목": ["audience", "title"],
+        "추천 설명": ["audience", "subtitle"],
+        "특별한 한 잔 제목": ["signature", "title"],
+        "특별한 한 잔 설명": ["signature", "subtitle"],
+        "특별한 한 잔 버튼": ["signature", "moreButton", "text"],
+        "이유 제목": ["features", "title"],
+        "이유 설명": ["features", "subtitle"],
+        "좌석 제목": ["space", "title"],
+        "좌석 설명": ["space", "subtitle"],
+        "좌석 아래 안내": ["space", "note"],
+        "이야기 제목": ["about", "title"],
+        "이야기 본문": ["about", "story"],
+        "후기 제목": ["reviews", "title"],
+        "후기 설명": ["reviews", "description"],
+        "후기 더 보기 버튼": ["reviewsPreview", "moreText"],
+        "자주 묻는 질문 제목": ["faq", "title"],
+        "질문 더 보기 버튼": ["faqPreview", "moreText"],
+        "오시는 길 제목": ["location", "title"],
+        "맨 아래 안내 제목": ["cta", "title"],
+        "맨 아래 안내 문구": ["cta", "text"],
+        "맨 아래 버튼 1": ["cta", "primaryButton", "text"],
+        "맨 아래 버튼 2": ["cta", "secondaryButton", "text"],
+      };
+      // 번호가 붙은 칸 (예: 추천 1 제목). 사진이 있는 칸(이유·좌석)은 사진이 있는 번호까지만 고칠 수 있어요
+      var HOME_LISTS = [
+        { re: /^추천\s*(\d+)\s*(제목|설명)$/, sec: "audience", keys: { "제목": "who", "설명": "situation" }, canAdd: true },
+        { re: /^이유\s*(\d+)\s*(제목|설명)$/, sec: "features", keys: { "제목": "feature", "설명": "benefit" } },
+        { re: /^좌석\s*(\d+)\s*(이름|설명)$/, sec: "space", keys: { "이름": "name", "설명": "description" } },
+      ];
+      homeRows.forEach(function (r) {
+        var k = str(r["항목"]), v = str(r["값"]);
+        if (!k) return;
+        if (HOME[k]) { if (v) setPath(HOME[k], v); return; }
+        for (var i = 0; i < HOME_LISTS.length; i++) {
+          var L = HOME_LISTS[i], m = k.match(L.re);
+          if (!m) continue;
+          if (!v) return;
+          var sec = obj(SITE, L.sec);
+          sec.items = Array.isArray(sec.items) ? sec.items : [];
+          var n = Number(m[1]);
+          if (n < 1) return;
+          if (n > sec.items.length) {
+            if (!L.canAdd || n > sec.items.length + 1) { warn("홈 문구의 '" + k + "'은 사진이 있는 칸이 없어서 쓰지 않았어요. 칸을 늘리려면 관리자에게 사진과 함께 알려 주세요."); return; }
+            sec.items.push({ icon: "" });
+          }
+          sec.items[n - 1][L.keys[m[2]]] = v;
+          return;
+        }
+        warn("홈 문구의 '" + k + "' 항목은 홈페이지에서 쓰지 않아요. 항목 이름을 바꾸지 않았는지 확인해 주세요.");
       });
     }
 
@@ -396,6 +463,7 @@
   // 결과 한 줄 요약
   function summary(st) {
     var parts = [];
+    if (st.home != null) parts.push("홈 문구 " + st.home + "줄");
     if (st.menu != null) parts.push("메뉴 " + st.menu + "개");
     if (st.guides != null) parts.push("가이드 " + st.guides + "편");
     if (st.faq != null) parts.push("FAQ " + st.faq + "개");
