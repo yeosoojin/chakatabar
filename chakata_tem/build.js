@@ -21,6 +21,7 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const crypto = require("crypto");
 const engine = require("./core/engine.js");
 const sheet = require("./core/sheet.js");
 
@@ -258,7 +259,18 @@ async function main() {
   copy("fonts", "fonts");
   copy("images", "images");
   const img = await prepareImages(SITE);
-  const renderOpts = { images: img.manifest, headLinks: fontSplit.links, production: IS_PRODUCTION };
+  // 공유 미리보기 사진 버전: 파일 내용으로 짧은 값을 만들어 og:image 주소 끝에 붙여요 (?v=…)
+  // 같은 파일명으로 사진만 바꿔도 카톡·SNS가 새 사진으로 미리보기를 다시 만들어요.
+  const ogVersions = {};
+  [SITE.brand && SITE.brand.shareImage]
+    .concat(((SITE.guides && SITE.guides.items) || []).map((g) => g && g.image))
+    .filter((rel) => rel && !/^https?:/i.test(rel))
+    .forEach((rel) => {
+      const fp = path.join(ROOT, rel);
+      if (ogVersions[rel] || !fs.existsSync(fp) || !fs.statSync(fp).isFile()) return;
+      ogVersions[rel] = crypto.createHash("sha1").update(fs.readFileSync(fp)).digest("hex").slice(0, 8);
+    });
+  const renderOpts = { images: img.manifest, headLinks: fontSplit.links, production: IS_PRODUCTION, ogVersions: ogVersions };
   const A = SITE.analytics || {};
   if (A.enabled === true && engine.analytics.gaId(A.googleAnalyticsId)) {
     console.log(IS_PRODUCTION ? "📈 방문 분석(GA4) 켜짐: " + engine.analytics.gaId(A.googleAnalyticsId)

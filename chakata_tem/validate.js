@@ -192,7 +192,7 @@ for (const p of pages) {
   else pass("Open Graph");
   if (p.ogImage) {
     if (!p.ogImage.startsWith(base + "/")) err(where + "og:image 가 siteUrl 로 시작하지 않아요: " + p.ogImage);
-    else if (!fs.existsSync(path.join(OUT, p.ogImage.slice(base.length + 1)))) err(where + "og:image 파일이 없어요: " + p.ogImage);
+    else if (!fs.existsSync(path.join(OUT, p.ogImage.slice(base.length + 1).split("?")[0]))) err(where + "og:image 파일이 없어요: " + p.ogImage);
     else pass("Open Graph");
   } else warn(where + "og:image(공유 미리보기 사진)가 없어요.");
 
