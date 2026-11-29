@@ -395,7 +395,20 @@
           out += '<nav class="chips" aria-label="메뉴 분류">' + cats.map(function (c, i) { return c.feature ? "" : chip(c, i); }).join("") + "</nav>";
         }
       }
-      if (m.legend) out += '<p class="legend">' + ctx.t(m.legend) + "</p>";
+      if (m.legend) {
+        out += m.legendTitle
+          ? '<div class="legend-block"><h2 class="notes-title legend-title">' + ctx.t(m.legendTitle) + '</h2><p class="legend">' + ctx.t(m.legend) + "</p></div>"
+          : '<p class="legend">' + ctx.t(m.legend) + "</p>";
+      }
+      // 주문 안내(notes): before 에 묶음·칸 이름(예: "위스키")을 적으면 그 칸 바로 위에, 없으면 맨 아래에 보여요
+      var n = m.notes;
+      var nl = n ? ctx.infoList(n.rows) : "";
+      var notesBefore = n && String(n.before || "").trim();
+      var notesDone = !nl;
+      var notesBlock = function (tag) {
+        notesDone = true;
+        return '<aside class="notes' + (tag === "h2" ? " notes-inline" : "") + '"><' + tag + ' class="notes-title">' + ctx.t(n.title) + "</" + tag + ">" + nl + "</aside>";
+      };
       // 주의사항(notes): "- "로 시작하는 줄은 목록, "* "로 시작하는 줄은 강조 문단, **글자**는 굵게
       var notesHtml = function (notes) {
         var lines = Array.isArray(notes) ? notes : String(notes || "").split("\n");
@@ -414,6 +427,7 @@
         return html ? '<div class="menu-notes">' + (m.notesLabel ? '<p class="menu-notes-label">' + ctx.t(m.notesLabel) + "</p>" : "") + html + "</div>" : "";
       };
       cats.forEach(function (c, i) {
+        if (!notesDone && notesBefore && [c.group, c.name, c.short].some(function (x) { return String(x || "").trim() === notesBefore; })) out += notesBlock("h2");
         var photos = arr(c.items).some(function (it) { return it.image; });
         // 같은 칸에 병 가격이 있는 메뉴가 하나라도 있으면 '잔'·'병' 표시를 붙여요 (잔만, 병만 파는 메뉴도 헷갈리지 않게)
         var labeled = arr(c.items).some(function (it) { return it.bottlePrice; });
@@ -460,9 +474,7 @@
         out += '<div class="menu-cat" id="menu-' + (i + 1) + '"><div class="menu-cat-head"><h2 class="menu-cat-title">' + ctx.t(c.name) + "</h2>" +
           (c.description ? '<p class="menu-cat-desc">' + ctx.t(c.description) + "</p>" : "") + "</div>" + body + "</div>";
       });
-      var n = m.notes;
-      var nl = n ? ctx.infoList(n.rows) : "";
-      if (nl) out += '<aside class="notes"><h3 class="notes-title">' + ctx.t(n.title) + "</h3>" + nl + "</aside>";
+      if (!notesDone) out += notesBlock("h3");
       return ctx.section("menu", null, out);
     },
 

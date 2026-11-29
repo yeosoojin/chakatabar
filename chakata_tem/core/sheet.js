@@ -286,7 +286,7 @@
       stats.signature = sig.length;
     }
 
-    // 4. 주문안내 (메뉴 페이지 아래)
+    // 4. 주문안내 (메뉴 페이지. 2-content.js menu.notes.before 칸 위, 없으면 맨 아래)
     var notes = tab("주문안내");
     if (notes) {
       var m = obj(SITE, "menu");

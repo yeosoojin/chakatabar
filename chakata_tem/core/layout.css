@@ -193,6 +193,8 @@ a.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .chip { padding: 8px 16px; border-radius: 999px; background: var(--color-card); text-decoration: none; font-weight: 600; font-size: 15px; color: var(--color-title); }
 .chip:hover { background: var(--color-title); color: var(--color-bg); }
 .legend { margin: 0 0 72px; font-size: 14px; color: var(--color-text-soft); white-space: pre-line; }
+.legend-block { margin: 0 0 72px; }
+.legend-block .legend { margin: 0; }
 .menu-cat + .menu-cat { margin-top: 80px; }
 .menu-cat-head { padding-bottom: 16px; margin-bottom: 4px; border-bottom: 2px solid var(--color-title); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
 .menu-cat-title { font-family: var(--font-heading); font-weight: 800; letter-spacing: -0.03em; font-size: 28px; color: var(--color-title); }
@@ -232,6 +234,8 @@ a.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .notes-title { font-size: 19px; font-weight: 800; margin-bottom: 10px; color: var(--color-title); }
 .notes .info-list { border-top: 0; }
 .notes .info-row:last-child { border-bottom: 0; }
+.notes-inline { margin: 80px 0 0; }
+.notes-inline + .menu-cat { margin-top: 56px; }
 
 /* ---------- 이벤트 ---------- */
 .event-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
@@ -395,6 +399,8 @@ a.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
   .map, .map-frame { min-height: 300px; }
   .menu-summary { padding: 20px; }
   .legend { margin-bottom: 52px; }
+  .legend-block { margin-bottom: 52px; }
+  .legend-block .legend { margin-bottom: 0; }
   .menu-cat-title { font-size: 24px; }
   .menu-cards { grid-template-columns: 1fr 1fr; gap: 24px 14px; }
   .menu-cards .menu-top { flex-direction: column; gap: 2px; }
