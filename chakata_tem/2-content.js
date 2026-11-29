@@ -47,10 +47,10 @@ const SITE = {
        들어가지 않아서, 내가 확인하느라 들어간 방문이 통계에 섞이지 않아요.
   */
   analytics: {
-    enabled: false,
-    googleAnalyticsId: "",
-    googleSiteVerification: "",
-    naverSiteVerification: "",
+    enabled: true,
+    googleAnalyticsId: "G-52DMPCYKGH",
+    googleSiteVerification: "p3NK-bzxTJT92WObp76Nx3ntqzzg265ruUaYDNAcVZs",
+    naverSiteVerification: "46f48044d5abe8b18ef6098d935c4d0fd76aac55",
     bingSiteVerification: "",
   },
 
@@ -159,7 +159,7 @@ const SITE = {
     },
     "menu.html": {
       title: "메뉴·가격",
-      subtitle: "칵테일, 위스키, 와인, 브랜디, 병맥주, 논알콜, 안주(간단 음식) 메뉴와 가격이에요.",
+      subtitle: "칵테일, 논알콜, 위스키, 브랜디, 와인, 병맥주, 안주(간단 음식) 메뉴와 가격이에요.",
       sections: ["menu"],
       description: "{name} 메뉴와 가격. 칵테일 14,000~18,000원, 위스키 잔 11,000원부터, 병 170,000원부터, 간단 음식 7,000원부터. 커버차지 없음.",
     },
