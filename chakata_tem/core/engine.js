@@ -262,7 +262,14 @@
       var top = h.showLogo && ctx.b.logo
         ? ctx.img(ctx.b.logo, ctx.b.name + " 로고", "hero-logo", true)
         : (h.label ? '<p class="hero-eyebrow">' + ctx.t(h.label) + "</p>" : "");
-      return '<section class="hero" id="hero">' + ctx.img(h.image, h.imageAlt, "hero-bg", true, { priority: true, sizes: "100vw" }) +
+      // 사진: imageMobile 이 있으면 휴대폰·태블릿(1099px 이하)에서는 세로 사진을 써요
+      var heroImg = ctx.img(h.image, h.imageAlt, "hero-bg", true, { priority: true, sizes: "100vw" });
+      if (h.image && h.imageMobile) {
+        var mi = ctx.images[String(h.imageMobile).replace(/^\.?\//, "")] || {};
+        heroImg = '<picture class="hero-pic"><source media="(max-width: 1099px)" srcset="' + esc(mi.srcset || mi.src || h.imageMobile) + '"' +
+          (mi.srcset ? ' sizes="100vw"' : "") + (mi.width && mi.height ? ' width="' + mi.width + '" height="' + mi.height + '"' : "") + ">" + heroImg + "</picture>";
+      }
+      return '<section class="hero" id="hero">' + heroImg +
         '<div class="hero-dim"></div><div class="wrap"><div class="hero-content">' + top +
         '<h1 class="hero-title title-font">' + ctx.t(h.title) + "</h1>" +
         (h.description ? '<p class="hero-desc">' + ctx.t(h.description) + "</p>" : "") +

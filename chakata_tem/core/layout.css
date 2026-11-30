@@ -103,7 +103,8 @@ a.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- 메인 화면 (사진 배경) ---------- */
 .hero { position: relative; min-height: min(86vh, 760px); display: flex; align-items: flex-end; overflow: hidden; color: var(--hero-text); background: var(--dark-bg); }
-.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-pic { position: absolute; inset: 0; }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--hero-pos, center); }
 .hero-dim {
   position: absolute; inset: 0;
   background:
@@ -388,6 +389,18 @@ a.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
   .split { grid-template-columns: 1fr; gap: 40px; }
   .split-head { position: static; }
 }
+/* 휴대폰·태블릿: 세로 사진(hero.imageMobile)을 쓰고, 사진 위쪽(간판) 아래부터 글자를 놓아요 */
+@media (max-width: 1099px) {
+  .hero-content { padding-top: var(--hero-top-tall, 150px); }
+  .hero-bg { object-position: var(--hero-pos-mobile, center); }
+}
+/* 태블릿(761~1099px): 세로 사진이 너무 커지지 않게 폭을 줄이고, 양옆은 배경에 녹여요 */
+@media (min-width: 761px) and (max-width: 1099px) {
+  .hero-pic { left: 50%; right: auto; width: min(100%, var(--hero-pic-tablet, 100%)); transform: translateX(-50%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); }
+  .hero-content { padding-top: var(--hero-top-tablet, var(--hero-top-tall, 150px)); }
+}
 @media (max-width: 900px) {
   .location-grid { grid-template-columns: 1fr; }
   .menu-list { grid-template-columns: 1fr; }
@@ -415,7 +428,7 @@ a.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
   .nav-link { padding: 14px 20px; border-top: 1px solid var(--dark-line); }
   .nav-link.active::after { display: none; }
   .hero { min-height: 80vh; }
-  .hero-content { padding: 110px 0 64px; }
+  .hero-content { padding: var(--hero-top-tall, 110px) 0 64px; }
   .hero-desc { font-size: 16.5px; }
   .page-head { padding: 64px 0 44px; }
   .section { padding: 80px 0; }
