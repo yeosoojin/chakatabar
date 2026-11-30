@@ -197,8 +197,9 @@ const SITE = {
     primaryButton: { text: "메뉴·가격 보기", link: "menu.html" },
     secondaryButton: { text: "오시는 길", link: "index.html#location" },
     note: "",
-    image: "images/hero-sign.jpg",
-    imageAlt: "창가에 걸린 차카타 간판과 위스키 병들",
+    image: "images/hero-sign-night.jpg",              // PC·태블릿 (가로 사진, 간판이 오른쪽)
+    imageMobile: "images/hero-sign-night-mobile.jpg", // 휴대폰 (세로 사진, 간판이 위쪽). 비우면 위 사진을 같이 써요
+    imageAlt: "어두운 밤, 하얀 형광등 위에 빨간 글씨로 차카타라고 쓰인 가게 간판",
   },
 
   /* ---------- 이런 분께 추천 ----------

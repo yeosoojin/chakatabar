@@ -67,7 +67,12 @@
 
   /* ---------- 첫 화면 사진 ---------- */
   --hero-text: var(--white);
-  --hero-dim: 0.7;             /* 사진을 네이비로 덮는 정도 (0 = 원본, 1 = 완전히 네이비). 밝은 사진일수록 높여요 */
+  --hero-dim: 0.35;            /* 사진을 네이비로 덮는 정도 (0 = 원본, 1 = 완전히 네이비). 밝은 사진일수록 높여요. 밤 간판 사진이라 낮췄어요 */
+  --hero-pos: 72% 40%;         /* PC 에서 사진의 어느 부분을 보여줄지 (가로 세로). 간판이 오른쪽에 오게 */
+  --hero-pos-mobile: center top; /* 휴대폰·태블릿: 세로 사진의 위쪽(간판)부터 */
+  --hero-top-tall: calc(39vw + 36px); /* 휴대폰: 글자 위 빈 공간 (간판 높이가 화면 폭에 따라 바뀌어서 폭에 맞춰요) */
+  --hero-pic-tablet: 620px;    /* 태블릿: 세로 사진 최대 폭 */
+  --hero-top-tablet: 276px;    /* 태블릿: 글자 위 빈 공간 (620px × 0.39 + 34px) */
 
   /* ---------- 글꼴 ----------
      --font-title: 첫 화면 큰 제목 (로고 느낌)
@@ -208,3 +213,6 @@ body .button-small { min-width: 148px; height: 46px; padding: 0 18px; font-size:
   #menu .chip-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   #menu .chip { min-width: 0; padding: 0 6px; font-size: 14.5px; }
 }
+
+/* 첫 화면: 사진이 닿지 않는 곳(태블릿 양옆)도 밤 사진처럼 거의 검정으로 */
+#hero { background: #050505; }
