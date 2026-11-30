@@ -258,6 +258,7 @@ async function main() {
   copy("core/site.js", "core/site.js");
   copy("fonts", "fonts");
   copy("images", "images");
+  if (fs.existsSync(path.join(ROOT, "favicon.ico"))) copy("favicon.ico", "favicon.ico"); // 사이트 맨 위 주소(/favicon.ico)에 둬요
   const img = await prepareImages(SITE);
   // 공유 미리보기 사진 버전: 파일 내용으로 짧은 값을 만들어 og:image 주소 끝에 붙여요 (?v=…)
   // 같은 파일명으로 사진만 바꿔도 카톡·SNS가 새 사진으로 미리보기를 다시 만들어요.

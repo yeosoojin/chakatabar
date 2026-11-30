@@ -77,6 +77,8 @@ const SITE = {
     showName: false,                                 // 상단 로고 옆에 이름 글자도 보여줄지
     slogan: "홍대 칵테일바 · 혼술하기 좋은 경의선숲길 바",                 // 첫 페이지 탭 제목 (지역 + 업종)
     description: "홍대입구역 7번 출구에서 걸어서 5분, 추억의 90년대 K-POP이 흐르는 홍대 칵테일바. 혼술도 편하고, 처음이어도 취향에 맞게 추천해 드려요. 기념일 케이크도 가져오실 수 있어요.", // 검색 결과 설명
+    // 탭·검색 결과 아이콘 (구글은 ico·png 를 읽어요. 그림을 바꾸면 네 파일을 같이 바꿔 주세요)
+    icons: { ico: "favicon.ico", svg: "images/favicon.svg", png: "images/favicon-192.png", apple: "images/apple-touch-icon.png" },
     shareImage: "images/share.png",                  // 카톡·SNS 공유 미리보기 이미지 (1200×630, JPG·PNG). 같은 이름으로 사진만 바꿔도 미리보기가 새로 나와요
   },
 
