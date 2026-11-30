@@ -386,14 +386,14 @@
             if (!byName[g].en && c.groupEn) byName[g].en = c.groupEn;
             byName[g].items.push(chip(c, i));
           });
-          out += '<nav class="chips chips-grouped" aria-label="메뉴 분류">' + groups.map(function (g) {
+          out += '<nav class="chips chips-grouped" id="menu-chips" tabindex="-1" aria-label="메뉴 분류">' + groups.map(function (g) {
             return '<div class="chip-group">' +
               (g.name ? '<span class="chip-group-name">' + (g.en ? '<span class="chip-group-en">' + ctx.t(g.en) + "</span>" : "") +
                 '<span class="chip-group-ko">' + ctx.t(g.name) + "</span></span>" : "") +
               '<div class="chip-row">' + g.items.join("") + "</div></div>";
           }).join("") + "</nav>";
         } else {
-          out += '<nav class="chips" aria-label="메뉴 분류">' + cats.map(function (c, i) { return c.feature ? "" : chip(c, i); }).join("") + "</nav>";
+          out += '<nav class="chips" id="menu-chips" tabindex="-1" aria-label="메뉴 분류">' + cats.map(function (c, i) { return c.feature ? "" : chip(c, i); }).join("") + "</nav>";
         }
       }
       // 묶음(group)이 있으면 묶음마다 대제목(예: COCKTAIL 칵테일)을 달아요. 그때 칸 제목은 h3, 메뉴 이름은 h4
@@ -498,6 +498,11 @@
       });
       if (groupOpen) out += "</div>";
       if (!notesDone) out += notesBlock(grouped ? "h2" : "h3");
+      // '맨 위로' 버튼: 메뉴 분류 버튼이 화면 위로 지나가면 오른쪽 아래에 나타나요 (core/site.js)
+      if (out.indexOf('id="menu-chips"') >= 0) {
+        out += '<button type="button" class="to-top" data-to-top="menu-chips" aria-label="메뉴 분류로 올라가기" title="맨 위로" hidden>' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+      }
       return ctx.section("menu", null, out);
     },
 

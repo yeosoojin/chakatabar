@@ -364,6 +364,24 @@ a.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* ---------- 휴대폰 아래 고정 버튼 (휴대폰에서만 보여요) ---------- */
 .quickbar { display: none; }
 
+/* ---------- 메뉴 페이지 '맨 위로' 버튼 (메뉴 분류 버튼 자리로 올라가요) ---------- */
+.to-top {
+  position: fixed; right: 24px; bottom: 24px; z-index: 25;
+  width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--dark-bg); color: var(--white); cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  opacity: 0; transform: translateY(10px); pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.to-top[hidden] { display: none; }
+.to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { background: color-mix(in srgb, var(--dark-bg) 82%, white); }
+.to-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.to-top svg { width: 22px; height: 22px; }
+#menu-chips:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
+
 /* ---------- 태블릿 ---------- */
 @media (max-width: 1000px) {
   .review-grid-home { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -450,6 +468,8 @@ a.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
   .quick-link { display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 700; font-size: 15px; color: var(--white); }
   .quick-link + .quick-link { border-left: 1px solid #222; }
   .quick-main { background: var(--accent); color: var(--accent-on); }
+  .to-top { right: 16px; bottom: 16px; }
+  body.has-quickbar .to-top { bottom: 80px; } /* 아래 고정 버튼(64px) 위로 16px 띄워요 */
 }
 
 /* 시트·내용 파일에서 칸 안 줄바꿈(Enter)을 그대로 보여줘요 */
