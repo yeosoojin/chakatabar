@@ -922,6 +922,15 @@
     };
   }
 
+  // 탭·검색 결과 아이콘. 구글 검색은 SVG 대신 ICO·PNG 를 읽어서 둘 다 넣어요 (brand.icons)
+  function iconLinks(ic) {
+    ic = ic || { svg: "images/favicon.svg" };
+    return (ic.ico ? '  <link rel="icon" href="' + esc(ic.ico) + '" sizes="48x48">\n' : "") +
+      (ic.svg ? '  <link rel="icon" href="' + esc(ic.svg) + '" type="image/svg+xml">\n' : "") +
+      (ic.png ? '  <link rel="icon" href="' + esc(ic.png) + '" sizes="192x192" type="image/png">\n' : "") +
+      (ic.apple ? '  <link rel="apple-touch-icon" href="' + esc(ic.apple) + '">\n' : "");
+  }
+
   function pageHead(ctx, label, title, subtitle, crumbs) {
     var trail = arr(crumbs).map(function (c, i, all) {
       var last = i === all.length - 1;
@@ -972,7 +981,7 @@
       '  <meta property="og:description" content="' + esc(p.description) + '">\n' +
       '  <meta property="og:url" content="' + esc(canonical) + '">\n' +
       (share ? '  <meta property="og:image" content="' + esc(share) + '">\n  <meta name="twitter:card" content="summary_large_image">\n' : "") +
-      '  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">\n' +
+      iconLinks(b.icons) +
       headLinks +
       '  <link rel="stylesheet" href="1-design.css">\n' +
       '  <link rel="stylesheet" href="core/layout.css">\n' +
