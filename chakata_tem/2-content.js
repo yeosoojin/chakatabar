@@ -111,6 +111,7 @@ const SITE = {
     sameAs: [
       "https://map.naver.com/p/entry/place/1093889943",
       "https://place.map.kakao.com/237691222",
+      "https://maps.google.com/?cid=1749926884587297486", // 구글 비즈니스 프로필 (2026-12 소유권 인증)
     ],
     hours: [
       { days: ["Mo", "We", "Th", "Su"], opens: "19:00", closes: "01:00" },
